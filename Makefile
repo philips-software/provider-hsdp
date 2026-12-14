@@ -72,8 +72,10 @@ XPKGS = $(PROJECT_NAME)
 -include build/makelib/xpkg.mk
 
 # NOTE(hasheddan): we force image building to happen prior to xpkg build so that
-# we ensure image is present in daemon.
-xpkg.build.provider-hsdp: do.build.images
+# we ensure image is present in daemon. We also ensure the Crossplane CLI is
+# installed first since xpkg.build.$(1) in build/makelib/xpkg.mk invokes it
+# without declaring it as a prerequisite.
+xpkg.build.provider-hsdp: do.build.images $(CROSSPLANE_CLI)
 
 # NOTE(hasheddan): we ensure up is installed prior to running platform-specific
 # build steps in parallel to avoid encountering an installation race condition.
