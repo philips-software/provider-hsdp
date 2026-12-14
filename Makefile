@@ -77,9 +77,10 @@ XPKGS = $(PROJECT_NAME)
 # without declaring it as a prerequisite.
 xpkg.build.provider-hsdp: do.build.images $(CROSSPLANE_CLI)
 
-# NOTE(hasheddan): we ensure up is installed prior to running platform-specific
-# build steps in parallel to avoid encountering an installation race condition.
-build.init: $(UP)
+# NOTE(hasheddan): we ensure up and the Crossplane CLI are installed prior to
+# running platform-specific build steps in parallel to avoid encountering an
+# installation race condition.
+build.init: $(UP) $(CROSSPLANE_CLI)
 
 # ====================================================================================
 # Fallthrough
