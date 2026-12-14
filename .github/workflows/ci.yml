@@ -13,7 +13,7 @@ permissions:
 
 env:
   # Common versions
-  GO_VERSION: '1.25.1'
+  GO_VERSION: '1.27.1'
   GOLANGCI_VERSION: 'v2.1.6'
   DOCKER_BUILDX_VERSION: 'v0.25.0'
 
